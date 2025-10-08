@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration & Ticket Booking</title>
+  <style>
+    body { font-family: Arial; background: #f5f5ff; padding: 20px; }
+    h2 { text-align: center; color: #4f46e5; }
+    form { background: #fff; padding: 20px; border-radius: 10px; max-width: 600px; margin: auto; }
+    input, select { width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+    .ticket-section { margin: 10px 0; }
+    .qty { display: flex; align-items: center; gap: 10px; }
+    .btn { background: #4f46e5; color: #fff; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    .btn:disabled { background: #ccc; }
+    .total { font-weight: bold; color: green; margin-top: 10px; }
+    .booking-list { margin-top: 20px; max-width: 600px; margin: 20px auto; }
+    .booking-item { background: #fff; padding: 10px; border-radius: 8px; box-shadow: 0 0 4px #ddd; position: relative; margin-bottom: 10px; }
+    .delete-btn { position: absolute; top: 10px; right: 10px; background: crimson; color: white; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    .error { color: red; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+
+  <h2>🎫 Event Registration & Ticket Booking</h2>
+
+  <form id="bookingForm">
+    <label>Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <label>Phone:</label>
+    <input type="text" id="phone" placeholder="10 digits" required>
+
+    <label>Event Date:</label>
+    <input type="date" id="eventDate" required>
+
+    <div class="ticket-section">
+      <label>Ticket Type:</label><br>
+      <label><input type="radio" name="ticketType" value="Regular" checked> Regular (₹500)</label><br>
+      <label><input type="radio" name="ticketType" value="VIP"> VIP (₹1000)</label><br>
+      <label><input type="radio" name="ticketType" value="Student"> Student (₹300)</label>
+    </div>
+
+    <div class="qty">
+      <button type="button" id="decreaseQty" class="btn secondary">-</button>
+      <span id="ticketQty">1</span>
+      <button type="button" id="increaseQty" class="btn secondary">+</button>
+    </div>
+
+    <div class="total" id="totalPrice">Total: ₹500</div>
+
+    <button type="submit" class="btn">Book Ticket</button>
+  </form>
+
+  <h3 style="text-align:center;margin-top:30px;">📜 Booking History</h3>
+  <div class="booking-list" id="bookingList"></div>
+
+  <script src="event.js"></script>
+</body>
+</html>
